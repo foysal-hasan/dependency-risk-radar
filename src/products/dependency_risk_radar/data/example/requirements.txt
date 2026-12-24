@@ -1,0 +1,6 @@
+# SYNTHETIC SAMPLE. Do not install.
+fastapi==0.115.0
+pandas>=2
+reqeusts==2.0.0
+httpx
+report-kit-demo @ git+https://git.example.com/team/report-kit-demo.git@main

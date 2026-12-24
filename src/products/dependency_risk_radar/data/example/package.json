@@ -1,0 +1,6 @@
+{
+  "name": "synthetic-web-shop",
+  "description": "SYNTHETIC SAMPLE. Do not install: names, hashes and hosts are partly invented.",
+  "dependencies": {"express": "^4.0.0", "lodahs": "^1.0.0", "pdf-stamp-demo": "^2.1.0"},
+  "devDependencies": {"build-helper-demo": "*"}
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependency risk radar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="radar.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Dependency risk radar</strong>
+  <nav aria-label="Main"><a href="#new">New scan</a><a href="#scans">Scans</a><a href="#names">Checked names</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main>
+<section id="new-view" class="page" hidden>
+  <h1>What should you fix first?</h1>
+  <p>Add your dependency files to get a ranked list of look-alike names, unsafe downloads, loose versions and licence problems. Nothing is installed or downloaded.</p>
+  <p class="note"><strong>Known vulnerabilities (CVEs) are not checked.</strong> Use this beside a scanner such as OSV-Scanner.</p>
+  <form id="new-form" class="stack">
+    <label>Project <input name="project" maxlength="80" required placeholder="web-shop"></label>
+    <label>Project folder <input id="folder" type="file" webkitdirectory></label>
+    <label>Or single files <input id="files" type="file" multiple accept=".txt,.in,.toml,.lock,.json,.csv"></label>
+    <p class="soft">Reads requirements*.txt, pyproject.toml, uv.lock, poetry.lock, package.json and package-lock.json. From a folder, only these files are uploaded. Add a manifest with its lockfile for better results. For Python licences, add the output of <code>pip-licenses --format=csv</code>.</p>
+    <p id="chosen" class="soft"></p>
+    <div class="row"><button class="main">Scan</button><button id="example" type="button">Scan an example</button></div>
+  </form>
+  <details><summary>Use it in your build pipeline</summary>
+    <p>Create an API key on the <a href="/account">account page</a>. Send the files, then read the scan until its status is no longer <code>checking</code>, and stop your build if <code>levels.urgent</code> is above 0.</p>
+    <pre id="curl"></pre>
+  </details>
+</section>
+<section id="scans-view" class="page" hidden>
+  <h1>Scans</h1>
+  <div class="scroll"><table><thead><tr><th scope="col">Project</th><th scope="col">Packages</th><th scope="col">Urgent</th><th scope="col">Soon</th><th scope="col">Added</th></tr></thead><tbody id="scans"></tbody></table></div>
+  <div class="row"><button id="older" type="button" hidden>Show older</button></div>
+</section>
+<section id="names-view" class="page" hidden>
+  <h1>Checked names</h1>
+  <p>These names resemble a popular package, and someone in your organization confirmed that they are right. New scans do not report them.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Registry</th><th scope="col">Checked by</th><th scope="col"><span class="hide">Actions</span></th></tr></thead><tbody id="names"></tbody></table></div>
+</section>
+<section id="scan-view" class="page" tabindex="-1" aria-label="Scan" hidden>
+  <div class="head"><h1 id="title"></h1><button id="delete" type="button">Delete</button></div>
+  <p id="facts" class="soft"></p>
+  <p id="not-checked" class="note"></p>
+  <div id="report" hidden>
+    <dl id="levels" class="levels"></dl>
+    <p id="changes"></p>
+    <div id="plan"></div>
+    <div class="row"><label>Show <select id="level"><option value="">all with findings</option><option>urgent</option><option>soon</option><option>watch</option></select></label><label><input type="checkbox" id="direct"> direct only</label></div>
+    <div id="packages"></div>
+    <ul id="notes" class="soft"></ul>
+  </div>
+</section>
+</main>
+</body>
+</html>
